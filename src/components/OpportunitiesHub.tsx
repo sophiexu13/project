@@ -143,7 +143,6 @@ export function OpportunitiesHub() {
                   <h2 id={`opportunities-${group.name}`}>{group.name}</h2>
                   <p>{group.intro}</p>
                 </div>
-                <span aria-label={`${items.length} opportunities`}>{items.length}</span>
               </header>
               <div className="opportunity-grid">
                 {items.map((opportunity) => (
@@ -152,7 +151,7 @@ export function OpportunitiesHub() {
                     <h3>{opportunity.name}</h3>
                     <p className="opportunity-description">{opportunity.description}</p>
                     {opportunity.eligibility && (
-                      <p className="opportunity-eligibility"><strong>Who can participate:</strong> {opportunity.eligibility}</p>
+                      <p className="opportunity-eligibility"><strong>Eligibility:</strong> {opportunity.eligibility}</p>
                     )}
                     <a className="opportunity-link" href={opportunity.href} target="_blank" rel="noopener noreferrer">
                       Visit Website <span aria-hidden="true">↗</span>
