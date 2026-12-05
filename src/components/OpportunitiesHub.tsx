@@ -6,19 +6,19 @@ import { PageHeader } from "@/components/PageHeader";
 const groups = [
   {
     name: "Mental Health & Advocacy",
-    intro: "Build your voice, learn about mental health, and help make your school or community more supportive.",
+    intro: "Speak up, share information, and support mental health in your community.",
   },
   {
     name: "Leadership & Community Impact",
-    intro: "Turn ideas into action while growing your leadership skills and making a difference close to home.",
+    intro: "Build leadership skills and turn ideas into community projects.",
   },
   {
     name: "Girls’ Empowerment & Mentorship",
-    intro: "Find mentors, strengthen your confidence, and explore what you can do with your voice and ideas.",
+    intro: "Explore writing, technology, and mentorship opportunities.",
   },
   {
     name: "Research & Creative Opportunities",
-    intro: "Explore big questions and share what matters to you through research, film, and creative work.",
+    intro: "Learn about neuroscience and share ideas through film.",
   },
 ] as const;
 
@@ -35,78 +35,78 @@ const opportunities: Opportunity[] = [
   {
     name: "Active Minds Mental Health Advocacy Academy",
     category: "Mental Health & Advocacy",
-    description: "A national leadership program where high school students build mental health knowledge and advocacy skills, explore stigma and inequities, and learn how to create change in their communities. The Academy is no-cost; selected students may continue into a paid Action Lab.",
-    eligibility: "Rising grades 9–12 in the United States. No prior advocacy experience is required.",
+    description: "Learn mental health advocacy and plan a project for your community.",
+    eligibility: "U.S. students entering grades 9–12. The Academy is free; Action Lab students receive a stipend.",
     href: "https://activeminds.org/programs/youth-leadership/advocacy-academy/",
   },
   {
     name: "AIM Ideas Lab",
     category: "Mental Health & Advocacy",
-    description: "A youth research program where high school students investigate mental health challenges in their communities, learn research methods, and develop solutions based on what they find.",
-    eligibility: "High school students in California or Arizona; previous research or mental health experience is not required.",
+    description: "Research a mental health issue in your community and develop a solution.",
+    eligibility: "High school students in California or Arizona.",
     href: "https://aimymh.org/empowering-youth/aim-idea-lab/",
   },
   {
     name: "Work2BeWell Student Advocacy",
     category: "Mental Health & Advocacy",
-    description: "A youth-focused initiative with ways to promote mental health awareness, reduce stigma, organize wellness activities, and take part in student advocacy.",
-    eligibility: "The National Student Advisory Council is for teens. Check the official site for current participation requirements and other ways to get involved.",
+    description: "Join teens raising mental health awareness and reducing stigma.",
+    eligibility: "The student council is for teens; check the site for current requirements.",
     href: "https://work2bewell.org/",
   },
   {
     name: "NAMI On Campus High School",
     category: "Mental Health & Advocacy",
-    description: "A school club initiative that helps students raise mental health awareness, educate peers, organize campaigns, and create a more supportive school environment.",
-    eligibility: "For students organizing a club at a high school; school requirements and a faculty advisor apply.",
+    description: "Start a school club to share mental health information and support peers.",
+    eligibility: "High school students; a faculty advisor and school approval are needed.",
     href: "https://www.nami.org/kids-teens-and-young-adults/youth-and-young-adult-resources/nami-on-campus/nami-on-campus-high-school/",
   },
   {
     name: "Riley’s Way Call For Kindness Fellowship",
     category: "Leadership & Community Impact",
-    description: "A year-long fellowship that helps young people turn ideas into community projects, with mentorship, leadership development, and up to $5,000 in project funding. Mental health and wellness are among its supported areas.",
+    description: "Get mentorship and up to $5,000 to bring a community project to life. Mental health is a supported topic.",
     eligibility: "Young people ages 13–23.",
     href: "https://www.rileysway.org/callforkindness",
   },
   {
     name: "Girls With Impact — SheLeads Clubs",
     category: "Leadership & Community Impact",
-    description: "Student-led clubs where girls build leadership, communication, and entrepreneurship skills through structured programming, mentorship, and opportunities to explore their potential.",
-    eligibility: "Girls ages 14–17. Clubs are student-led and use an adult facilitator.",
+    description: "Build leadership, communication, and business skills in a student-led club.",
+    eligibility: "Girls ages 14–17; an adult facilitates the club.",
     href: "https://www.girlswithimpact.org/our-programs",
   },
   {
     name: "WriteGirl",
     category: "Girls’ Empowerment & Mentorship",
-    description: "A creative writing and mentorship organization where teen girls develop their voices through workshops and guidance from professional women writers. Explore poetry, journalism, screenwriting, and more.",
-    eligibility: "Teen girls ages 13–18.",
+    description: "Write, share your work, and learn from women writers.",
+    eligibility: "Girls and gender-expansive teens ages 13–18.",
     href: "https://www.writegirl.org/",
   },
   {
     name: "Lean In Girls",
     category: "Girls’ Empowerment & Mentorship",
-    description: "A research-informed leadership curriculum that helps girls build confidence, challenge stereotypes, strengthen communication skills, and use their voices.",
-    eligibility: "Designed for girls ages 11–15 and delivered by an educator, caregiver, or other facilitator.",
+    description: "Build confidence and communication skills with a leadership curriculum.",
+    eligibility: "Girls ages 11–15; an adult leads the curriculum.",
     href: "https://leanin.org/girls/",
   },
   {
     name: "Technovation Girls",
     category: "Girls’ Empowerment & Mentorship",
-    description: "A global program where teams of girls use technology to solve problems in their communities by developing apps or AI-based solutions, while building leadership, entrepreneurship, and technical skills.",
-    eligibility: "Participants ages 8–18; the Girls Track welcomes girls and gender-diverse participants who want a female-identified environment.",
+    description: "Work with a team to make an app or AI tool for a community problem.",
+    eligibility: "Ages 8–18; the Girls Track welcomes girls and gender-diverse participants.",
     href: "https://technovationchallenge.org/",
   },
   {
     name: "Directing Change Film Contest",
     category: "Research & Creative Opportunities",
-    description: "A student film contest that invites young people to create short films about mental health, suicide prevention, and emotional well-being—and use storytelling to encourage meaningful conversations.",
-    eligibility: "For youth and young adults ages 12–25 in California. Category-specific rules apply; the mental health category is not open to middle school students.",
+    description: "Make a short film about mental health, suicide prevention, or well-being.",
+    eligibility: "California youth ages 12–25; the mental health category is for high school students.",
     href: "https://directingchangeca.org/",
   },
   {
     name: "International Youth Neuroscience Association (IYNA)",
     category: "Research & Creative Opportunities",
-    description: "A student-focused organization that supports neuroscience education, research exploration, and collaboration through youth-led chapters, initiatives, and learning resources.",
-    eligibility: "Students can look for a chapter at their school or explore starting one; opportunities have their own participation details.",
+    description: "Learn about neuroscience and find or start a student chapter.",
+    eligibility: "Students can join a chapter at their school or start one.",
     href: "https://youthneuro.org/",
   },
 ];
@@ -122,7 +122,7 @@ export function OpportunitiesHub() {
     <main id="main" className="page page-wide opportunities-page">
       <PageHeader
         title="Opportunities"
-        subtitle="Explore programs, initiatives, and experiences that help you develop new skills, discover your interests, and make a difference in your community."
+        subtitle="Find programs in mental health, leadership, creativity, and more."
       />
 
       <div className="opportunity-filters" role="group" aria-label="Filter opportunities by category">
@@ -165,7 +165,7 @@ export function OpportunitiesHub() {
         })}
       </div>
 
-      <p className="opportunity-footnote">Girls Who Rise is not affiliated with the organizations listed above. Program availability, eligibility, and application deadlines may change. Please visit each organization’s official website for the most up-to-date information.</p>
+      <p className="opportunity-footnote">Girls Who Rise isn’t affiliated with these programs. Details and deadlines can change, so check each organization’s website.</p>
     </main>
   );
 }
