@@ -6,19 +6,19 @@ import { PageHeader } from "@/components/PageHeader";
 const groups = [
   {
     name: "Mental Health & Advocacy",
-    intro: "Speak up, share information, and support mental health in your community.",
+    intro: "Find ways to learn, speak up, and support mental health at school.",
   },
   {
     name: "Leadership & Community Impact",
-    intro: "Build leadership skills and turn ideas into community projects.",
+    intro: "Have an idea for your community? These programs can help you get started.",
   },
   {
     name: "Girls’ Empowerment & Mentorship",
-    intro: "Explore writing, technology, and mentorship opportunities.",
+    intro: "Write, build, and learn alongside mentors and other girls.",
   },
   {
     name: "Research & Creative Opportunities",
-    intro: "Learn about neuroscience and share ideas through film.",
+    intro: "Curious about the brain or telling stories on screen? Start here.",
   },
 ] as const;
 
@@ -35,77 +35,77 @@ const opportunities: Opportunity[] = [
   {
     name: "Active Minds Mental Health Advocacy Academy",
     category: "Mental Health & Advocacy",
-    description: "Learn mental health advocacy and plan a project for your community.",
+    description: "Want to make mental health easier to talk about? Learn advocacy skills and plan a project.",
     eligibility: "U.S. students entering grades 9–12. The Academy is free; Action Lab students receive a stipend.",
     href: "https://activeminds.org/programs/youth-leadership/advocacy-academy/",
   },
   {
     name: "AIM Ideas Lab",
     category: "Mental Health & Advocacy",
-    description: "Research a mental health issue in your community and develop a solution.",
+    description: "Choose a mental health question in your community, research it, and work toward a solution.",
     eligibility: "High school students in California or Arizona.",
     href: "https://aimymh.org/empowering-youth/aim-idea-lab/",
   },
   {
     name: "Work2BeWell Student Advocacy",
     category: "Mental Health & Advocacy",
-    description: "Join teens raising mental health awareness and reducing stigma.",
+    description: "Help more teens talk about mental health and push back on stigma.",
     eligibility: "The student council is for teens; check the site for current requirements.",
     href: "https://work2bewell.org/",
   },
   {
     name: "NAMI On Campus High School",
     category: "Mental Health & Advocacy",
-    description: "Start a school club to share mental health information and support peers.",
+    description: "Bring a NAMI club to your school and help make mental health easier to talk about.",
     eligibility: "High school students; a faculty advisor and school approval are needed.",
     href: "https://www.nami.org/kids-teens-and-young-adults/youth-and-young-adult-resources/nami-on-campus/nami-on-campus-high-school/",
   },
   {
     name: "Riley’s Way Call For Kindness Fellowship",
     category: "Leadership & Community Impact",
-    description: "Get mentorship and up to $5,000 to bring a community project to life. Mental health is a supported topic.",
+    description: "Have an idea that could help your community? Get mentorship and up to $5,000 to make it happen. Mental health is a supported topic.",
     eligibility: "Young people ages 13–23.",
     href: "https://www.rileysway.org/callforkindness",
   },
   {
     name: "Girls With Impact — SheLeads Clubs",
     category: "Leadership & Community Impact",
-    description: "Build leadership, communication, and business skills in a student-led club.",
+    description: "Meet with a student-led club to practice leadership, communication, and business skills.",
     eligibility: "Girls ages 14–17; an adult facilitates the club.",
     href: "https://www.girlswithimpact.org/our-programs",
   },
   {
     name: "WriteGirl",
     category: "Girls’ Empowerment & Mentorship",
-    description: "Write, share your work, and learn from women writers.",
+    description: "Try poetry, journalism, or screenwriting with support from women writers.",
     eligibility: "Girls and gender-expansive teens ages 13–18.",
     href: "https://www.writegirl.org/",
   },
   {
     name: "Lean In Girls",
     category: "Girls’ Empowerment & Mentorship",
-    description: "Build confidence and communication skills with a leadership curriculum.",
+    description: "Build confidence and practice speaking up with this leadership curriculum.",
     eligibility: "Girls ages 11–15; an adult leads the curriculum.",
     href: "https://leanin.org/girls/",
   },
   {
     name: "Technovation Girls",
     category: "Girls’ Empowerment & Mentorship",
-    description: "Work with a team to make an app or AI tool for a community problem.",
+    description: "Team up to create an app or AI tool for a problem in your community.",
     eligibility: "Ages 8–18; the Girls Track welcomes girls and gender-diverse participants.",
     href: "https://technovationchallenge.org/",
   },
   {
     name: "Directing Change Film Contest",
     category: "Research & Creative Opportunities",
-    description: "Make a short film about mental health, suicide prevention, or well-being.",
+    description: "Tell a story through a short film about mental health, suicide prevention, or well-being.",
     eligibility: "California youth ages 12–25; the mental health category is for high school students.",
     href: "https://directingchangeca.org/",
   },
   {
     name: "International Youth Neuroscience Association (IYNA)",
     category: "Research & Creative Opportunities",
-    description: "Learn about neuroscience and find or start a student chapter.",
+    description: "If neuroscience sparks your curiosity, join a school chapter or see how to start one.",
     eligibility: "Students can join a chapter at their school or start one.",
     href: "https://youthneuro.org/",
   },
@@ -122,7 +122,7 @@ export function OpportunitiesHub() {
     <main id="main" className="page page-wide opportunities-page">
       <PageHeader
         title="Opportunities"
-        subtitle="Find programs in mental health, leadership, creativity, and more."
+        subtitle="Looking for a place to start? Explore mental health, leadership, writing, and more."
       />
 
       <div className="opportunity-filters" role="group" aria-label="Filter opportunities by category">
