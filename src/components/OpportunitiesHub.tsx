@@ -236,28 +236,41 @@ export function OpportunitiesHub() {
 
       {visibleOpportunities.length > 0 ? (
         <div className="opportunity-list">
+          <div className="opportunity-list-header" aria-hidden="true">
+            <span>Organization</span>
+            <span>Opportunity</span>
+            <span>Eligibility</span>
+            <span>Tags</span>
+            <span>Website</span>
+          </div>
           {visibleOpportunities.map((opportunity) => (
             <article className="opportunity-row" key={opportunity.name}>
               <div className="opportunity-org">
+                <span className="opportunity-cell-label">Organization</span>
                 <span className="opportunity-org-name">{opportunity.organization}</span>
               </div>
 
               <div className="opportunity-content">
+                <span className="opportunity-cell-label">Opportunity</span>
                 <h2>{opportunity.name}</h2>
                 <p>{opportunity.description}</p>
-                {opportunity.eligibility && (
-                  <p className="opportunity-eligibility">
-                    <strong>Eligibility:</strong> {opportunity.eligibility}
-                  </p>
-                )}
+              </div>
+
+              <div className="opportunity-eligibility">
+                <span className="opportunity-cell-label">Eligibility</span>
+                <p>{opportunity.eligibility ?? "Check the program website for current requirements."}</p>
               </div>
 
               <div className="opportunity-tags" aria-label={`Tags for ${opportunity.name}`}>
-                {opportunity.tags.map((tag) => <span className="opportunity-tag" key={tag}>{tag}</span>)}
+                <span className="opportunity-cell-label">Tags</span>
+                <div className="opportunity-tag-list">
+                  {opportunity.tags.map((tag) => <span className="opportunity-tag" key={tag}>{tag}</span>)}
+                </div>
               </div>
 
               <a className="opportunity-link" href={opportunity.href} target="_blank" rel="noopener noreferrer">
-                Visit website <span aria-hidden="true">↗</span>
+                <span className="opportunity-cell-label">Website</span>
+                <span>Visit website ↗</span>
               </a>
             </article>
           ))}
