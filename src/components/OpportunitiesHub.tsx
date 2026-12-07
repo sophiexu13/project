@@ -15,7 +15,6 @@ type Filter = "All opportunities" | GroupName;
 type Opportunity = {
   name: string;
   organization: string;
-  domain: string;
   category: GroupName;
   description: string;
   tags: string[];
@@ -27,7 +26,6 @@ const opportunities: Opportunity[] = [
   {
     name: "Active Minds Mental Health Advocacy Academy",
     organization: "Active Minds",
-    domain: "activeminds.org",
     category: "Mental Health & Advocacy",
     description: "Want to make mental health easier to talk about? Learn advocacy skills and plan a project.",
     tags: ["Mental Health", "Advocacy", "Leadership"],
@@ -37,7 +35,6 @@ const opportunities: Opportunity[] = [
   {
     name: "AIM Ideas Lab",
     organization: "AIM Youth Mental Health",
-    domain: "aimymh.org",
     category: "Mental Health & Advocacy",
     description: "Choose a mental health question in your community, research it, and work toward a solution.",
     tags: ["Mental Health", "Research", "Community"],
@@ -47,7 +44,6 @@ const opportunities: Opportunity[] = [
   {
     name: "Work2BeWell Student Advocacy",
     organization: "Work2BeWell",
-    domain: "work2bewell.org",
     category: "Mental Health & Advocacy",
     description: "Help more teens talk about mental health and push back on stigma.",
     tags: ["Mental Health", "Advocacy", "Peer Support"],
@@ -57,7 +53,6 @@ const opportunities: Opportunity[] = [
   {
     name: "NAMI On Campus High School",
     organization: "NAMI",
-    domain: "nami.org",
     category: "Mental Health & Advocacy",
     description: "Bring a NAMI club to your school and help make mental health easier to talk about.",
     tags: ["Mental Health", "School Clubs", "Peer Support"],
@@ -67,7 +62,6 @@ const opportunities: Opportunity[] = [
   {
     name: "Campus Captains",
     organization: "The Hidden Opponent",
-    domain: "thehiddenopponent.org",
     category: "Mental Health & Advocacy",
     description: "Bring mental health advocacy to your school and help change the conversation around sports.",
     tags: ["Mental Health", "Sports", "Advocacy"],
@@ -77,7 +71,6 @@ const opportunities: Opportunity[] = [
   {
     name: "It’s (NOT) All In Your Head",
     organization: "DoSomething",
-    domain: "dosomething.org",
     category: "Mental Health & Advocacy",
     description: "Share mental health resources with friends and your community through this short campaign.",
     tags: ["Mental Health", "Campaigns", "Community"],
@@ -86,7 +79,6 @@ const opportunities: Opportunity[] = [
   {
     name: "Riley’s Way Call For Kindness Fellowship",
     organization: "Riley’s Way Foundation",
-    domain: "rileysway.org",
     category: "Leadership & Community Impact",
     description: "Have an idea that could help your community? Get mentorship and up to $5,000 to make it happen.",
     tags: ["Leadership", "Community Projects", "Funding"],
@@ -96,7 +88,6 @@ const opportunities: Opportunity[] = [
   {
     name: "SheLeads Clubs",
     organization: "Girls With Impact",
-    domain: "girlswithimpact.org",
     category: "Leadership & Community Impact",
     description: "Meet with a student-led club to practice leadership, communication, and business skills.",
     tags: ["Leadership", "Entrepreneurship", "Mentorship"],
@@ -106,7 +97,6 @@ const opportunities: Opportunity[] = [
   {
     name: "Girl Up Clubs & Community",
     organization: "Girl Up",
-    domain: "girlup.org",
     category: "Leadership & Community Impact",
     description: "Join or start a club, meet other young leaders, and work on issues that matter to you.",
     tags: ["Leadership", "Gender Equity", "Advocacy"],
@@ -116,7 +106,6 @@ const opportunities: Opportunity[] = [
   {
     name: "WriteGirl",
     organization: "WriteGirl",
-    domain: "writegirl.org",
     category: "Girls’ Empowerment & Mentorship",
     description: "Try poetry, journalism, or screenwriting with support from women writers.",
     tags: ["Writing", "Creative", "Mentorship"],
@@ -126,7 +115,6 @@ const opportunities: Opportunity[] = [
   {
     name: "Lean In Girls",
     organization: "Lean In",
-    domain: "leanin.org",
     category: "Girls’ Empowerment & Mentorship",
     description: "Build confidence and practice speaking up with this leadership curriculum.",
     tags: ["Leadership", "Confidence"],
@@ -136,7 +124,6 @@ const opportunities: Opportunity[] = [
   {
     name: "Technovation Girls",
     organization: "Technovation",
-    domain: "technovationchallenge.org",
     category: "Girls’ Empowerment & Mentorship",
     description: "Team up to create an app or AI tool for a problem in your community.",
     tags: ["Technology", "AI", "Entrepreneurship"],
@@ -146,7 +133,6 @@ const opportunities: Opportunity[] = [
   {
     name: "Girls Who Code Clubs",
     organization: "Girls Who Code",
-    domain: "girlswhocode.com",
     category: "Girls’ Empowerment & Mentorship",
     description: "Find a club, learn to code, and build projects with a supportive group.",
     tags: ["Coding", "STEM", "Community"],
@@ -156,7 +142,6 @@ const opportunities: Opportunity[] = [
   {
     name: "Directing Change Film Contest",
     organization: "Directing Change",
-    domain: "directingchangeca.org",
     category: "Research & Creative Opportunities",
     description: "Tell a story through a short film about mental health, suicide prevention, or well-being.",
     tags: ["Film", "Mental Health", "Creative"],
@@ -166,7 +151,6 @@ const opportunities: Opportunity[] = [
   {
     name: "International Youth Neuroscience Association",
     organization: "IYNA",
-    domain: "youthneuro.org",
     category: "Research & Creative Opportunities",
     description: "If neuroscience sparks your curiosity, join a school chapter or see how to start one.",
     tags: ["Neuroscience", "Research", "STEM"],
@@ -174,10 +158,6 @@ const opportunities: Opportunity[] = [
     href: "https://youthneuro.org/",
   },
 ];
-
-function getInitials(name: string) {
-  return name.split(/\s+/).map((word) => word[0]).slice(0, 2).join("").toUpperCase();
-}
 
 export function OpportunitiesHub() {
   const [query, setQuery] = useState("");
@@ -259,14 +239,6 @@ export function OpportunitiesHub() {
           {visibleOpportunities.map((opportunity) => (
             <article className="opportunity-row" key={opportunity.name}>
               <div className="opportunity-org">
-                <span className="opportunity-logo" aria-hidden="true">
-                  <span>{getInitials(opportunity.organization)}</span>
-                  <img
-                    src={`https://www.google.com/s2/favicons?domain=${opportunity.domain}&sz=96`}
-                    alt=""
-                    loading="lazy"
-                  />
-                </span>
                 <span className="opportunity-org-name">{opportunity.organization}</span>
               </div>
 
