@@ -12,13 +12,6 @@ const groups = [
 
 type GroupName = (typeof groups)[number]["name"];
 type Filter = "All opportunities" | GroupName;
-
-const filterLabels: Record<GroupName, string> = {
-  "Mental Health & Advocacy": "Mental health",
-  "Leadership & Community Impact": "Leadership",
-  "Girls’ Empowerment & Mentorship": "Girls’ empowerment",
-  "Research & Creative Opportunities": "Research & creative",
-};
 type Opportunity = {
   name: string;
   organization: string;
@@ -189,11 +182,16 @@ export function OpportunitiesHub() {
     ? searchResults
     : searchResults.filter((opportunity) => opportunity.category === filter);
 
+  const countForFilter = (category: Filter) =>
+    category === "All opportunities"
+      ? searchResults.length
+      : searchResults.filter((opportunity) => opportunity.category === category).length;
+
   return (
     <main id="main" className="page page-wide opportunities-page">
       <PageHeader
         title="Opportunities"
-        subtitle="A few ways to explore what you care about and get involved."
+        subtitle="Find a program that interests you. Search, or filter by type."
       />
 
       <label className="sr-only" htmlFor="opportunity-search">
@@ -209,7 +207,7 @@ export function OpportunitiesHub() {
           type="search"
           value={query}
           onChange={(event) => setQuery(event.target.value)}
-          placeholder="Search by name, organization, or topic"
+          placeholder="Search by keyword, category, or organization"
         />
         {query && (
           <button className="opportunity-clear" type="button" onClick={() => setQuery("")}>
@@ -226,41 +224,40 @@ export function OpportunitiesHub() {
             aria-pressed={filter === item}
             onClick={() => setFilter(item)}
           >
-            <span>{item === "All opportunities" ? "All" : filterLabels[item]}</span>
+            <span>{item}</span>
+            <span className="opportunity-filter-count">{countForFilter(item)}</span>
           </button>
         ))}
       </div>
 
       <p className="opportunities-count" aria-live="polite">
-        {visibleOpportunities.length} {visibleOpportunities.length === 1 ? "opportunity to explore" : "opportunities to explore"}
+        {visibleOpportunities.length} {visibleOpportunities.length === 1 ? "opportunity" : "opportunities"}
       </p>
 
       {visibleOpportunities.length > 0 ? (
         <div className="opportunity-list">
           {visibleOpportunities.map((opportunity) => (
             <article className="opportunity-row" key={opportunity.name}>
-              <div className="opportunity-main">
-                <p className="opportunity-meta">{opportunity.organization} <span aria-hidden="true">·</span> {filterLabels[opportunity.category]}</p>
-                <h2>{opportunity.name}</h2>
-                <p className="opportunity-description">{opportunity.description}</p>
+              <div className="opportunity-org">
+                <span className="opportunity-org-name">{opportunity.organization}</span>
+              </div>
 
-                <details className="opportunity-details">
-                  <summary>Eligibility &amp; tags</summary>
-                  <div className="opportunity-detail-content">
-                    {opportunity.eligibility && (
-                      <p className="opportunity-eligibility">
-                        <strong>Eligibility:</strong> {opportunity.eligibility}
-                      </p>
-                    )}
-                    <div className="opportunity-tags" aria-label={`Tags for ${opportunity.name}`}>
-                      {opportunity.tags.map((tag) => <span className="opportunity-tag" key={tag}>{tag}</span>)}
-                    </div>
-                  </div>
-                </details>
+              <div className="opportunity-content">
+                <h2>{opportunity.name}</h2>
+                <p>{opportunity.description}</p>
+                {opportunity.eligibility && (
+                  <p className="opportunity-eligibility">
+                    <strong>Eligibility:</strong> {opportunity.eligibility}
+                  </p>
+                )}
+              </div>
+
+              <div className="opportunity-tags" aria-label={`Tags for ${opportunity.name}`}>
+                {opportunity.tags.map((tag) => <span className="opportunity-tag" key={tag}>{tag}</span>)}
               </div>
 
               <a className="opportunity-link" href={opportunity.href} target="_blank" rel="noopener noreferrer">
-                Visit website
+                Visit website <span aria-hidden="true">↗</span>
               </a>
             </article>
           ))}
