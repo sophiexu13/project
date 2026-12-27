@@ -487,3 +487,7 @@ body::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 760px
   .resources-page .resource-grid { grid-template-columns: 1fr; }
   .resource-section { margin-top: 29px; }
 }
+
+/* Personal story */
+.about-personal { margin-top: clamp(48px, 8vw, 90px); padding-top: clamp(28px, 5vw, 52px); border-top: 1px solid var(--border); }
+.about-personal .about-photo figcaption { padding: 8px 2px 0; color: var(--muted); font-size: 0.8rem; }
