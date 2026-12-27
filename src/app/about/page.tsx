@@ -15,7 +15,7 @@ export default function AboutPage() {
       <section className="about-founder rise rise-2" aria-labelledby="sophie-story-title">
         <header className="about-founder-head">
           <p className="eyebrow">FOUNDER</p>
-          <h2 id="sophie-story-title">Sophie’s Story</h2>
+          <h2 id="sophie-story-title">Why Girls Who Rise</h2>
           <p className="about-location">Rooted in SoCal</p>
         </header>
         <div className="about-founder-grid">
