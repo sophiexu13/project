@@ -12,6 +12,11 @@ export default function AboutPage() {
         subtitle="It started with a teenage girl who wanted to create a space where girls could talk openly about anything."
       />
 
+      <figure className="about-top-portrait">
+        <img src="/sophie-about-portrait.jpg" alt="Sophie Xu in front of a pink wall" />
+        <figcaption>Sophie Xu, Founder</figcaption>
+      </figure>
+
       <section className="about-founder rise rise-2" aria-labelledby="sophie-story-title">
         <header className="about-founder-head">
           <p className="eyebrow">FOUNDER</p>
