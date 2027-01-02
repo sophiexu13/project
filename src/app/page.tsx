@@ -30,26 +30,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="home-explore" aria-labelledby="explore-title">
-        <div className="wrap">
-          <h2 id="explore-title">Explore Girls Who Rise</h2>
-          <div className="home-explore-grid">
-            <Link href="/resources" className="home-explore-card">
-              <span className="home-explore-title">Resources <span aria-hidden="true">↗</span></span>
-              <span>Find mental health information and support.</span>
-            </Link>
-            <Link href="/opportunities" className="home-explore-card">
-              <span className="home-explore-title">Opportunities <span aria-hidden="true">↗</span></span>
-              <span>Browse programs and save your favorites.</span>
-            </Link>
-            <Link href="/episodes" className="home-explore-card">
-              <span className="home-explore-title">Episodes <span aria-hidden="true">↗</span></span>
-              <span>See what’s coming to the podcast.</span>
-            </Link>
-          </div>
-        </div>
-      </section>
-
       <section className="section home-note">
         <div className="wrap home-note-grid">
           <img className="home-note-photo" src="/sophie-beach.jpg" alt="Sophie Xu at the beach" />

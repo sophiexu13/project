@@ -497,24 +497,3 @@ body::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 760px
 
 .episode-edit-link { margin: 18px 0 0; color: var(--muted); font-size: 0.82rem; }
 .episode-edit-link a { text-underline-offset: 3px; }
-
-/* Home browsing links */
-.home-explore { padding: 0 0 clamp(38px, 6vw, 70px); }
-.home-explore h2 { margin: 0 0 18px; font-size: clamp(1.5rem, 3vw, 2rem); }
-.home-explore-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-.home-explore-card { display: flex; flex-direction: column; gap: 5px; padding: 19px 20px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--card); text-decoration: none; color: var(--muted); font-size: 0.9rem; line-height: 1.5; transition: border-color 150ms ease; }
-.home-explore-title { display: flex; justify-content: space-between; align-items: center; gap: 8px; color: var(--fg); font-size: 1.08rem; font-weight: 700; }
-.home-explore-title span { color: var(--primary); font-weight: 500; }
-@media (hover: hover) { .home-explore-card:hover { border-color: var(--primary); } }
-@media (max-width: 640px) { .home-explore-grid { grid-template-columns: 1fr; gap: 9px; } .home-explore-card { padding: 14px 16px; } }
-
-/* Saved opportunities */
-.opportunity-view-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
-.opportunity-view-bar .opportunities-count { margin: 0; }
-.opportunity-saved-view, .opportunity-save { display: inline-flex; align-items: center; gap: 5px; background: transparent; color: var(--muted); border: 1px solid var(--border); border-radius: 7px; padding: 5px 9px; font: 600 0.8rem var(--font-body); cursor: pointer; }
-.opportunity-saved-view[aria-pressed="true"], .opportunity-save[aria-pressed="true"] { background: var(--subtle); color: var(--primary-hover); border-color: var(--border-strong); }
-.opportunity-org { flex-direction: column; align-items: flex-start; gap: 7px; }
-.opportunity-save { border-color: transparent; padding: 3px 0; }
-.opportunity-save:hover, .opportunity-saved-view:hover { color: var(--primary-hover); }
-.opportunity-storage-note { color: var(--muted); font-size: 0.8rem; }
-@media (prefers-reduced-motion: reduce) { .home-explore-card { transition: none; } }
