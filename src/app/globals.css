@@ -494,3 +494,6 @@ body::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 760px
 
 .about-founder-portrait { grid-template-columns: minmax(0, 1fr); width: min(100%, 300px); justify-self: center; }
 .about-founder-portrait .about-photo figcaption { padding: 8px 2px 0; color: var(--muted); text-align: center; font-size: 0.8rem; }
+
+.episode-edit-link { margin: 18px 0 0; color: var(--muted); font-size: 0.82rem; }
+.episode-edit-link a { text-underline-offset: 3px; }
