@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { PageHeader } from "@/components/PageHeader";
 
 const groups = [
@@ -161,6 +161,29 @@ const opportunities: Opportunity[] = [
 
 export function OpportunitiesHub() {
   const [query, setQuery] = useState("");
+  const [saved, setSaved] = useState<string[]>([]);
+  const [savedOnly, setSavedOnly] = useState(false);
+  const [storageAvailable, setStorageAvailable] = useState(true);
+
+  useEffect(() => {
+    try {
+      const stored = JSON.parse(window.localStorage.getItem("gwr-saved-opportunities") ?? "[]");
+      if (Array.isArray(stored)) setSaved(stored.filter((item): item is string => typeof item === "string"));
+    } catch {
+      setStorageAvailable(false);
+    }
+  }, []);
+
+  function toggleSaved(name: string) {
+    const next = saved.includes(name) ? saved.filter((item) => item !== name) : [...saved, name];
+    setSaved(next);
+    try {
+      window.localStorage.setItem("gwr-saved-opportunities", JSON.stringify(next));
+      setStorageAvailable(true);
+    } catch {
+      setStorageAvailable(false);
+    }
+  }
   const [filter, setFilter] = useState<Filter>("All opportunities");
   const normalizedQuery = query.trim().toLowerCase();
 
@@ -178,9 +201,13 @@ export function OpportunitiesHub() {
     );
   }, [normalizedQuery]);
 
-  const visibleOpportunities = filter === "All opportunities"
+  const categoryResults = filter === "All opportunities"
     ? searchResults
     : searchResults.filter((opportunity) => opportunity.category === filter);
+
+  const visibleOpportunities = savedOnly
+    ? categoryResults.filter((opportunity) => saved.includes(opportunity.name))
+    : categoryResults;
 
   const countForFilter = (category: Filter) =>
     category === "All opportunities"
@@ -230,9 +257,15 @@ export function OpportunitiesHub() {
         ))}
       </div>
 
-      <p className="opportunities-count" aria-live="polite">
-        {visibleOpportunities.length} {visibleOpportunities.length === 1 ? "opportunity" : "opportunities"}
-      </p>
+      <div className="opportunity-view-bar">
+        <p className="opportunities-count" aria-live="polite">
+          {visibleOpportunities.length} {visibleOpportunities.length === 1 ? "opportunity" : "opportunities"}
+        </p>
+        <button type="button" className="opportunity-saved-view" aria-pressed={savedOnly} onClick={() => setSavedOnly(!savedOnly)}>
+          Saved ({saved.length})
+        </button>
+      </div>
+      {!storageAvailable && <p className="opportunity-storage-note" role="status">Saved items are available for this visit only.</p>}
 
       {visibleOpportunities.length > 0 ? (
         <div className="opportunity-list">
@@ -240,6 +273,18 @@ export function OpportunitiesHub() {
             <article className="opportunity-row" key={opportunity.name}>
               <div className="opportunity-org">
                 <span className="opportunity-org-name">{opportunity.organization}</span>
+                <button
+                  className="opportunity-save"
+                  type="button"
+                  aria-label={`${saved.includes(opportunity.name) ? "Remove from saved" : "Save"} ${opportunity.name}`}
+                  aria-pressed={saved.includes(opportunity.name)}
+                  onClick={() => toggleSaved(opportunity.name)}
+                >
+                  <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" strokeWidth="1.7" fill={saved.includes(opportunity.name) ? "currentColor" : "none"} aria-hidden="true">
+                    <path d="M6 3.5h12v17l-6-4-6 4z" strokeLinejoin="round" />
+                  </svg>
+                  {saved.includes(opportunity.name) ? "Saved" : "Save"}
+                </button>
               </div>
 
               <div className="opportunity-content">
@@ -264,7 +309,7 @@ export function OpportunitiesHub() {
         </div>
       ) : (
         <div className="opportunity-empty" role="status">
-          <p>No matches yet. Try another keyword or category.</p>
+          <p>{savedOnly ? "No saved opportunities match this view yet." : "No matches yet. Try another keyword or category."}</p>
         </div>
       )}
 
